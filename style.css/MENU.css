@@ -1,10 +1,11 @@
 :root {
-  --bg: #090d1c;
-  --panel: #121932;
-  --text: #eef2ff;
-  --muted: #c9d2f0;
-  --accent: #f2a93b;
-  --accent-strong: #ffd48f;
+  --bg: #14110e;
+  --panel: #241c16;
+  --text: #f6f0e6;
+  --muted: #d9cbb8;
+  --accent: #c6a15a;
+  --accent-strong: #e6c98a;
+  --wine: #8d3b48;
 }
 
 * {
@@ -14,8 +15,11 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #1a2242 0%, #090d1c 55%, #060910 100%);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(900px 420px at 80% -10%, rgba(141, 59, 72, 0.28), transparent 50%),
+    radial-gradient(700px 380px at 0% 0%, rgba(198, 161, 90, 0.16), transparent 46%),
+    linear-gradient(180deg, #2a211b 0%, #14110e 42%, #0e0c0a 100%);
   color: var(--text);
   min-height: 100vh;
 }
@@ -56,8 +60,10 @@ body {
 
 .logo-main {
   color: #fff;
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 .nav-links {
@@ -134,7 +140,7 @@ body {
   border-radius: 999px;
   padding: 12px 16px;
   font: inherit;
-  background: rgba(11, 17, 37, 0.8);
+  background: rgba(20, 15, 12, 0.8);
   color: #f5f7ff;
 }
 
@@ -157,8 +163,10 @@ body {
 .section-title {
   text-align: center;
   margin-bottom: 8px;
-  color: #ffffff;
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: #fffaf3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4vw, 4rem);
 }
 
 .section-subtitle {
@@ -177,7 +185,7 @@ body {
   z-index: 15;
   padding: 14px;
   border-radius: 16px;
-  background: rgba(10, 16, 35, 0.8);
+  background: rgba(28, 21, 17, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.08);
   animation: riseIn 1s ease;
 }
@@ -194,24 +202,28 @@ body {
 }
 
 .tab.active {
-  background: linear-gradient(135deg, #f2a93b, #f7c16d);
+  background: linear-gradient(135deg, #e6c98a, #c6a15a);
   color: #26190a;
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(242, 169, 59, 0.35);
+  box-shadow: 0 10px 22px rgba(198, 161, 90, 0.28);
 }
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 14px;
 }
 
 .menu-item {
-  background: linear-gradient(180deg, rgba(20, 29, 57, 0.95), rgba(15, 21, 42, 0.95));
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 16px;
-  box-shadow: 0 12px 24px rgba(2, 4, 10, 0.35);
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(46, 34, 26, 0.94), rgba(28, 21, 17, 0.96));
+  border-radius: 18px;
+  border: 1px solid rgba(230, 201, 138, 0.14);
+  padding: 12px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
   opacity: 0;
   transform: translateY(14px);
   animation: cardIn 0.45s ease forwards;
@@ -220,16 +232,30 @@ body {
 
 .menu-item:hover {
   transform: translateY(-4px);
-  border-color: rgba(242, 169, 59, 0.55);
+  border-color: rgba(230, 201, 138, 0.45);
+}
+
+.item-photo {
+  width: 132px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
 .item-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   font-weight: 600;
   margin-bottom: 6px;
   gap: 10px;
+}
+
+.item-header h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .item-price {
@@ -289,7 +315,7 @@ body {
     position: absolute;
     top: 62px;
     right: 14px;
-    background: #0f152b;
+    background: #1c1612;
     border-radius: 12px;
     padding: 16px;
     width: 210px;
@@ -308,10 +334,14 @@ body {
   }
 
   .menu-tools {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
   }
 
   .tabs {
     justify-content: center;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
   }
 }

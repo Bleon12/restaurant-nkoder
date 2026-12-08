@@ -1,10 +1,10 @@
 :root {
-  --bg: #090d1c;
-  --panel: #121932;
-  --text: #eef2ff;
-  --muted: #c9d2f0;
-  --accent: #f2a93b;
-  --accent-strong: #ffd48f;
+  --bg: #14110e;
+  --panel: #241c16;
+  --text: #f6f0e6;
+  --muted: #d9cbb8;
+  --accent: #c6a15a;
+  --accent-strong: #e6c98a;
 }
 
 * {
@@ -14,8 +14,10 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: radial-gradient(circle at top, #1a2242 0%, #090d1c 55%, #060910 100%);
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(800px 380px at 0% -10%, rgba(198, 161, 90, 0.16), transparent 50%),
+    linear-gradient(180deg, #2a211b 0%, #14110e 50%, #0e0c0a 100%);
   color: var(--text);
 }
 
@@ -105,8 +107,10 @@ body {
 .section-title {
   text-align: center;
   margin-bottom: 8px;
-  color: #ffffff;
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: #fffaf3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
   animation: riseIn 0.6s ease;
 }
 
@@ -125,7 +129,7 @@ body {
 
 .contact-form,
 .contact-info {
-  background: linear-gradient(180deg, rgba(20, 29, 57, 0.95), rgba(15, 21, 42, 0.95));
+  background: linear-gradient(180deg, rgba(46, 34, 26, 0.96), rgba(24, 18, 14, 0.96));
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 20px;
   border-radius: 18px;
@@ -161,7 +165,7 @@ body {
   border-radius: 12px;
   padding: 12px;
   font: inherit;
-  background: rgba(11, 17, 37, 0.78);
+  background: rgba(20, 15, 12, 0.78);
   color: #f5f7ff;
 }
 
@@ -310,7 +314,7 @@ body {
     position: absolute;
     top: 62px;
     right: 14px;
-    background: #0f152b;
+    background: #1c1612;
     border-radius: 12px;
     padding: 16px;
     width: 210px;

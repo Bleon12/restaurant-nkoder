@@ -3,7 +3,8 @@ const path = require("path");
 const https = require("https");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3847;
+const HOST = process.env.HOST || "127.0.0.1";
 
 app.use(express.static(path.join(__dirname)));
 
@@ -69,6 +70,6 @@ app.get("/", (_req, res) => {
   res.redirect("/index.html/HOME.html");
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Server running at http://${HOST}:${PORT}`);
 });

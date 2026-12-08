@@ -258,6 +258,133 @@ if (menuRoot && categoryTabs) {
     });
   };
 
+  const photoOf = (name) => {
+    const n = name.toLowerCase();
+    const pick = (file) => `../assets/menu/${file}`;
+    if (/espresso|kafe amerikane|nes classic/.test(n)) return pick("coffee.jpg");
+    if (/cappu|machiato/.test(n)) return pick("cappuccino.jpg");
+    if (/late|vanille|bambi/.test(n)) return pick("latte.jpg");
+    if (/caj|tea/.test(n) && !/ice/.test(n)) return pick("tea.jpg");
+    if (/coca|fanta|schweppes|sprite|tonic|ice tea/.test(n)) return pick("soda.jpg");
+    if (/leng/.test(n)) return pick("juice.jpg");
+    if (/uje/.test(n)) return pick("water.jpg");
+    if (/peja|llashko|skopska/.test(n)) return pick("beer.jpg");
+    if (/tuborg|crudo|heiniken|bavaria|smirnof ice/.test(n)) return pick("beer2.jpg");
+    if (/red bull/.test(n)) return pick("energy.jpg");
+    if (/raki/.test(n)) return pick("raki.jpg");
+    if (/vodka|jack|jeger|jegameister|skenderbeu|vilamof/.test(n)) return pick("spirits.jpg");
+    if (/bardhe|chardonnay|riesling/.test(n)) return pick("wine-white.jpg");
+    if (/alexandria|wine|vranac|merlot|cabernet|harmony|italian/.test(n)) return pick("wine-red.jpg");
+    if (/llokum|mengjes i ftoht|pogaqe/.test(n)) return pick("breakfast.jpg");
+    if (/speca/.test(n)) return pick("peppers.jpg");
+    if (/dajth|djath sharri/.test(n)) return pick("cheese.jpg");
+    if (/peshku/.test(n) && /supe/.test(n)) return pick("soup2.jpg");
+    if (/supe/.test(n)) return pick("soup.jpg");
+    if (/vegjetarian/.test(n) && /omlet/.test(n)) return pick("omelette2.jpg");
+    if (/omlet/.test(n)) return pick("omelette.jpg");
+    if (/tuna/.test(n) && /sallat/.test(n)) return pick("salad3.jpg");
+    if (/pule/.test(n) && /sallat/.test(n)) return pick("salad2.jpg");
+    if (/sallat/.test(n)) return pick("salad.jpg");
+    if (/fruta deti/.test(n)) return pick("seafood-pasta.jpg");
+    if (/carbonara|pesto/.test(n)) return pick("pasta2.jpg");
+    if (/rizoto/.test(n)) return pick("risotto.jpg");
+    if (/pene|linguini|tagliatel/.test(n)) return pick("pasta.jpg");
+    if (/margarita|fungi|vegjetariane/.test(n)) return pick("pizza.jpg");
+    if (/pice/.test(n)) return "../assets/gallery/ig-07.jpg";
+    if (/pomfrit/.test(n)) return pick("fries.jpg");
+    if (/nuget/.test(n)) return pick("nuggets.jpg");
+    if (/hamburger/.test(n)) return pick("burger.jpg");
+    if (/sallmon|salmon/.test(n)) return "../assets/gallery/ig-05.jpg";
+    if (/skampi/.test(n)) return pick("shrimp.jpg");
+    if (/levrek|troft/.test(n)) return "../assets/gallery/ig-06.jpg";
+    if (/perime mix/.test(n)) return pick("vegetables.jpg");
+    if (/qebapa/.test(n)) return pick("kebab.jpg");
+    if (/tav |bri viqi|tave/.test(n)) return pick("casserole.jpg");
+    if (/pleskavic/.test(n)) return "../assets/gallery/ig-11.jpg";
+    if (/mbushur/.test(n)) return "../assets/gallery/ig-03.jpg";
+    if (/skenderbeg|golden/.test(n)) return pick("grill.jpg");
+    if (/file pule|sos kepurdh/.test(n)) return pick("chicken.jpg");
+    if (/byf|medaljon|ramstek|fileto|kotlet/.test(n)) return "../assets/gallery/ig-01.jpg";
+    if (/kombinim|specialitet/.test(n)) return "../assets/gallery/ig-12.jpg";
+    return pick("grill.jpg");
+  };
+
+  const lineOf = (item) => {
+    if (item.desc && item.desc.trim()) {
+      return item.desc.trim().length < 26 ? `${item.desc.trim()} — e servirur e ngrohtë.` : item.desc;
+    }
+    const n = item.name.toLowerCase();
+    const lines = [
+      [/espresso/, "Shot i shkurtër, i fortë dhe aromatik."],
+      [/amerikane/, "Kafe e gjatë, e zbutur dhe e qetë."],
+      [/machiato e madhe/, "Espresso i gjerë me një shtresë qumështi."],
+      [/machiato/, "Filxhan i vogël, kafe e pastër me pak qumësht."],
+      [/cappu/, "Shkumë e dendur mbi kafe të ngrohtë."],
+      [/vanille/, "Kafe e ëmbël me aromë vaniljeje."],
+      [/nes classic/, "Kafe e tretshme, klasike dhe e shpejtë."],
+      [/late/, "Qumësht i ngrohtë me espresso në krye."],
+      [/bambi/, "Kakao e ëmbël, e servirur e ngrohtë."],
+      [/caj/, "Çaj i nxehtë, i qetë për çdo orë."],
+      [/coca cola 0/, "E ftohtë, pa sheqer, me flluska."],
+      [/coca/, "Klasikja e ftohtë, me gaz."],
+      [/fanta/, "Portokall i ftohtë dhe i gazuar."],
+      [/schweppes|tonic/, "E hidhur-e ëmbël, e servirur me akull."],
+      [/sprite/, "Limon i freskët dhe i gazuar."],
+      [/ice tea/, "Çaj i ftohtë, i lehtë dhe i freskët."],
+      [/uje/, "Ujë i freskët, i servirur i ftohtë."],
+      [/leng/, "Lëng frutash i ëmbël dhe i freskët."],
+      [/peja|llashko|skopska|tuborg|crudo|heiniken|bavaria/, "Birre e ftohtë, e servirur në gotë."],
+      [/smirnof ice/, "Pije e lehtë, e ftohtë dhe e gazuar."],
+      [/red bull/, "Energji e shpejtë, e servirur e ftohtë."],
+      [/raki e shtepis/, "Raki shtëpie, e ngrohtë dhe e pastër."],
+      [/rrushit/, "Raki rrushi, e butë dhe aromatike."],
+      [/kumblles/, "Raki kumbulle, me shije të thellë."],
+      [/ftonit/, "Raki ftoni, e ëmbël dhe e fortë."],
+      [/dardhes/, "Raki dardhe, e parfumuar."],
+      [/vodka|jack|jeger|jegameister|skenderbeu|vilamof/, "Pije e fortë, e servirur me masë."],
+      [/bardhe/, "Verë e bardhë, e freskët për tryezë."],
+      [/chardonnay|riesling/, "Verë e bardhë, e thatë dhe e lehtë."],
+      [/alexandria|vranac|merlot|cabernet|harmony|italian|wine/, "Verë e kuqe, e zgjedhur për mish."],
+      [/llokum ajvar/, "Llokume të ngrohta me ajvar dhe djathë."],
+      [/llokum me long/, "Llokume të buta, me krem djathi."],
+      [/pogaqe/, "Pogaqe e freskët, e shoqëruar me krem."],
+      [/nutell/, "Llokume të ëmbla me çokollatë."],
+      [/mengjes i ftoht/, "Pjatë e ftohtë mëngjesi, me meze të zgjedhura."],
+      [/speca me maze/, "Speca të pjekur me mazë të freskët."],
+      [/dajth|sharri/, "Djath i Sharrit, i thatë dhe aromatik."],
+      [/huder/, "Speca me hudhër, të thjeshta dhe pikante."],
+      [/speca me vaj/, "Speca në vaj, meze për t'u ndarë."],
+      [/supe ditore/, "Supë e ditës, e gatuar që në mëngjes."],
+      [/supe pule/, "Supë e lehtë pule, e ngrohtë dhe e qetë."],
+      [/supe viqi/, "Supë me mish viçi, e thellë në shije."],
+      [/supe perime/, "Supë perimesh, e lehtë dhe e freskët."],
+      [/supe peshku/, "Supë peshku me aromë deti."],
+      [/omlet shtepie/, "Omletë shtëpie me vezë dhe djathë."],
+      [/omlet preshut/, "Omletë me proshutë të pjekur lehtë."],
+      [/omlet djath/, "Omletë e butë, e mbushur me djathë."],
+      [/omlet suxhuk/, "Omletë me suxhuk aromatik."],
+      [/omlet veg/, "Omletë me perime, pa mish."],
+      [/margarita/, "Domate, mocarela dhe një prekje borziloku."],
+      [/pice pershute/, "Picë me proshutë të hollë dhe djathë."],
+      [/pice suxhuk/, "Picë me suxhuk të pjekur dhe djathë."],
+      [/fungi/, "Picë me kërpudha të buta."],
+      [/pice tuna/, "Picë e lehtë me ton dhe djathë."],
+      [/vegjetariane/, "Picë me perime të pjekura."],
+      [/pice shpis/, "Picë e shtëpisë, me përzierjen tonë."],
+      [/pomfrit/, "Patate të skuqura, të kripura dhe krokante."],
+      [/nuget/, "Copëza pule të arta, për fëmijë."],
+      [/hamburger viqi/, "Burger me mish viçi dhe bukë të butë."],
+      [/hamburger pule/, "Burger me fileto pule të pjekur."],
+      [/rizoto perime/, "Oriz i ngrohtë me perime sezonale."],
+    ];
+    for (const [rule, text] of lines) {
+      if (rule.test(n)) {
+        return text;
+      }
+    }
+    return "E gatuar në kuzhinën tonë, me përbërës të freskët.";
+  };
+
   const renderMenu = () => {
     const currentCategory = menuData.find((category) => category.id === activeCategory);
     const term = menuSearchInput ? menuSearchInput.value.trim().toLowerCase() : "";
@@ -276,14 +403,21 @@ if (menuRoot && categoryTabs) {
     filteredItems.forEach((item, index) => {
       const card = document.createElement("article");
       card.className = "menu-item";
-      card.style.animationDelay = `${index * 70}ms`;
-      card.innerHTML = `
+      card.style.animationDelay = `${Math.min(index, 8) * 50}ms`;
+      const photo = document.createElement("img");
+      photo.className = "item-photo";
+      photo.src = photoOf(item.name);
+      photo.alt = item.name;
+      const body = document.createElement("div");
+      body.className = "item-body";
+      body.innerHTML = `
         <div class="item-header">
-          <span>${item.name}</span>
+          <h3>${item.name}</h3>
           <span class="item-price">${item.price}</span>
         </div>
-        <p class="item-ingredients">${item.desc || " "}</p>
+        <p class="item-ingredients">${lineOf(item)}</p>
       `;
+      card.append(photo, body);
       menuRoot.appendChild(card);
     });
 
@@ -380,18 +514,64 @@ if (featuredGalleryImage) {
     }, 3200);
   }
 
+  const featuredCaption = document.getElementById("featuredCaption");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  const showInLightbox = (src, alt, caption) => {
+    if (!lightbox || !lightboxImage) {
+      return;
+    }
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || "";
+    if (lightboxCaption) {
+      lightboxCaption.textContent = caption || "";
+    }
+    lightbox.hidden = false;
+  };
+
+  const setFeatured = (src, alt, caption) => {
+    featuredGalleryImage.classList.add("fade");
+    setTimeout(() => {
+      featuredGalleryImage.src = src;
+      featuredGalleryImage.alt = alt || "";
+      if (featuredCaption && caption) {
+        featuredCaption.textContent = caption;
+      }
+      featuredGalleryImage.classList.remove("fade");
+    }, 180);
+  };
+
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof HTMLImageElement) || !target.hasAttribute("data-gallery-thumb")) {
       return;
     }
-    featuredGalleryImage.classList.add("fade");
-    setTimeout(() => {
-      featuredGalleryImage.src = target.src;
-      featuredGalleryImage.alt = target.alt;
-      featuredGalleryImage.classList.remove("fade");
-    }, 180);
+    const caption = target.dataset.caption || target.alt;
+    setFeatured(target.src, target.alt, caption);
+    showInLightbox(target.src, target.alt, caption);
   });
+
+  featuredGalleryImage.addEventListener("click", () => {
+    showInLightbox(
+      featuredGalleryImage.src,
+      featuredGalleryImage.alt,
+      featuredCaption ? featuredCaption.textContent : ""
+    );
+  });
+
+  if (lightboxClose && lightbox) {
+    lightboxClose.addEventListener("click", () => {
+      lightbox.hidden = true;
+    });
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.hidden = true;
+      }
+    });
+  }
 
   const createThumbCard = (src, alt) => {
     const card = document.createElement("div");
@@ -414,9 +594,6 @@ if (featuredGalleryImage) {
       const items = Array.isArray(payload.items) ? payload.items : [];
 
       if (!payload.configured) {
-        if (instagramSyncStatus) {
-          instagramSyncStatus.textContent = "Auto-sync aktivizohet pasi te vendosen INSTAGRAM_USER_ID dhe INSTAGRAM_ACCESS_TOKEN.";
-        }
         return;
       }
 

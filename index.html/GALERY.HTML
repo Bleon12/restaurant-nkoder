@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shikoni momentet me te bukura nga ambienti, ushqimi dhe eventet ne N'Koder.">
-  <title>Restorant N'Koder | Galeria</title>
+  <meta name="description" content="Galeria e Restorant N'Kodër — foto nga ambienti, pjatat dhe Instagrami @restaurantnekoder.">
+  <title>Restorant N'Kodër | Galeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css/GALERY.css">
   <script src="../app.js" defer></script>
 </head>
 <body>
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="HOME.html" class="logo-text" aria-label="N'Koder Ballina">
+      <a href="HOME.html" class="logo-text" aria-label="N'Kodër Ballina">
         <span class="logo-top">RESTORANT</span>
-        <span class="logo-main">N'KODER</span>
+        <span class="logo-main">N'KODËR</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigimi kryesor">
@@ -23,7 +26,7 @@
         <a href="CONTACT.html">Kontakti</a>
       </nav>
 
-      <button class="burger" id="burger" type="button" aria-label="Hap menune" aria-expanded="false">
+      <button class="burger" id="burger" type="button" aria-label="Hap menunë" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -34,47 +37,54 @@
   <main>
     <section class="gallery" id="gallery">
       <div class="gallery-hero">
-        <h2>Ambienti i N'Koder</h2>
-        <p>Pamje autentike nga restoranti, gatimet dhe eventet tona.</p>
+        <p class="eyebrow">@restaurantnekoder</p>
+        <h1>Kodra, tryeza, muzgu.</h1>
+        <p>Foto të ndryshme nga Instagrami i restorantit — pjata, tarraca dhe netët mbi Mitrovicë.</p>
       </div>
-      <h1 class="section-title">Galeria</h1>
-      <p class="section-subtitle">Foto reale nga ambienti, kuzhina dhe Instagram-i i restorantit.</p>
-      <p class="section-subtitle" id="instagramSyncStatus">Duke sinkronizuar fotot e fundit nga Instagram...</p>
 
-      <div class="gallery-showcase frame-card">
+      <figure class="gallery-showcase frame-card">
         <img
           id="featuredGalleryImage"
-          src="https://restaurantnekoder.netlify.app/assets/event4.jpg"
-          alt="Foto kryesore e restorantit">
-      </div>
+          src="../assets/gallery/ig-02.jpg"
+          alt="Tavolinë me qirinj dhe pamje mbi qytet">
+        <figcaption id="featuredCaption">Tavolina nën diell, me qytetin poshtë.</figcaption>
+      </figure>
 
       <div class="gallery-grid">
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event4.jpg" alt="Tavoline elegante per darke"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event3.jpg" alt="Pamje e brendshme e restorantit"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event6.jpg" alt="Kliente duke shijuar darken"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event1.jpg" alt="Gatim special nga menuja"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event2.jpg" alt="Shefi duke pergatitur pjatat"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event5.jpg" alt="Zgjedhje embelsirash ne tavoline"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event4.jpg" alt="Pamje nga terasa e restorantit"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event2.jpg" alt="Detaje nga servimi i pjatave"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event6.jpg" alt="Ambient familjar ne mbremje"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event3.jpg" alt="Pamje artistike nga salla"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event1.jpg" alt="Prezantim i pjates se restorantit"></div>
-        <div class="frame-card"><img data-gallery-thumb src="https://restaurantnekoder.netlify.app/assets/event5.jpg" alt="Detaje nga servimi elegant"></div>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Biftek në tarracë, me qytetin prapa." src="../assets/gallery/ig-01.jpg" alt="Biftek i servirur me pamjen e qytetit"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Tavolina nën diell, me qytetin poshtë." src="../assets/gallery/ig-02.jpg" alt="Tavolinë me qirinj dhe pamje"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Rrotull i pjekur, me patate dhe limon." src="../assets/gallery/ig-03.jpg" alt="Pjatë e pjekur me salcë"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Darkë përgëzimi, në muzg mbi kodër." src="../assets/gallery/ig-04.jpg" alt="Darkë festive në perëndim"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Salmon i pjekur, me limon dhe perime." src="../assets/gallery/ig-05.jpg" alt="Salmon në pjatë të bardhë"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Tre pjata, një tryezë në hije pemësh." src="../assets/gallery/ig-06.jpg" alt="Tre pjata të servirura jashtë"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Picë në oborr, nën harkun N'Kodër." src="../assets/gallery/ig-07.jpg" alt="Picë e servirur në tarracë"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Hyrja e ndezur, natën e festës." src="../assets/gallery/ig-08.jpg" alt="Hyrja e restorantit natën"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Shkallët me lule, para sallës." src="../assets/gallery/ig-09.jpg" alt="Shkallë me vazo lulesh"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Çardak familjar, me qiell të hapur." src="../assets/gallery/ig-10.jpg" alt="Familje duke ngrënë në çardak"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Pleskavicë e mbushur, me patate të reja." src="../assets/gallery/ig-11.jpg" alt="Pleskavicë me sallatë"></figure>
+        <figure class="frame-card"><img data-gallery-thumb data-caption="Mish i butë, i prerë në tryezë." src="../assets/gallery/ig-12.jpg" alt="Mish i pjekur me perime"></figure>
       </div>
 
-      <div class="instagram-strip frame-card reveal">
+      <div class="instagram-strip frame-card">
         <div>
-          <h3>Shiko me shume ne Instagram</h3>
-          <p>Publikojme foto dhe video te reja nga restoranti, eventet dhe gatimet cdo jave.</p>
+          <h3>Na ndiq në Instagram</h3>
+          <p>Restaurant N'Kodër · ambient natyror, ushqim i shijshëm dhe pamje nga qyteti i Mitrovicës.</p>
         </div>
-        <a href="https://www.instagram.com/restaurantnekoder/" target="_blank" rel="noopener noreferrer">Hap profilin</a>
+        <a href="https://www.instagram.com/restaurantnekoder/" target="_blank" rel="noopener noreferrer">@restaurantnekoder</a>
       </div>
     </section>
   </main>
 
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Mbyll">×</button>
+    <figure>
+      <img id="lightboxImage" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
   <footer class="footer">
-    <p>© 2026 Restorant N'Koder. Te gjitha te drejtat e rezervuara.</p>
+    <p>© 2026 Restorant N'Kodër · <a href="https://www.instagram.com/restaurantnekoder/" target="_blank" rel="noopener noreferrer">@restaurantnekoder</a></p>
   </footer>
 </body>
 </html>
