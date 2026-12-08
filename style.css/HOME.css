@@ -1,0 +1,315 @@
+:root {
+  --bg: #0f1016;
+  --panel: #171924;
+  --text: #f7f7f9;
+  --muted: #c9ccd5;
+  --accent: #d8a349;
+  --accent-strong: #f0bc61;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #f7f2e9 0%, #efe8dc 100%);
+  color: #1e1f24;
+}
+
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background: rgba(15, 16, 22, 0.35);
+  backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(15, 16, 22, 0.9);
+}
+
+.nav-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-text {
+  text-decoration: none;
+}
+
+.logo-top {
+  display: block;
+  color: var(--accent);
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+}
+
+.logo-main {
+  color: white;
+  letter-spacing: 1px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: var(--accent-strong);
+  opacity: 1;
+}
+
+.burger {
+  display: none;
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: 4px 0;
+  background: #fff;
+  border-radius: 4px;
+  transition: 0.25s ease;
+}
+
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(rgba(15, 16, 22, 0.58), rgba(15, 16, 22, 0.62)),
+    url("https://restaurantnekoder.netlify.app/assets/event2.jpg") center/cover no-repeat;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 110px 20px 60px;
+}
+
+.landing-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #232635 0%, #0f1016 70%);
+  animation: introFadeOut 2.8s ease forwards;
+}
+
+.intro-logo {
+  text-align: center;
+}
+
+.intro-top {
+  display: block;
+  color: #f0bc61;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  margin-bottom: 10px;
+  animation: introUp 1s ease forwards;
+}
+
+.intro-main {
+  display: block;
+  color: #fff;
+  font-size: clamp(2rem, 8vw, 4rem);
+  letter-spacing: 3px;
+  font-weight: 700;
+  animation: introZoom 1.2s ease forwards;
+}
+
+.hero-content {
+  max-width: 760px;
+  color: var(--text);
+}
+
+.hero-tag {
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin-bottom: 14px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.02rem;
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #181818;
+}
+
+.btn-secondary {
+  border: 1px solid var(--accent-strong);
+  color: var(--accent-strong);
+}
+
+.highlights {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    url("https://restaurantnekoder.netlify.app/assets/event1.jpg") center/cover no-repeat;
+  border-radius: 18px;
+}
+
+.brand-section {
+  max-width: 1100px;
+  margin: -20px auto 0;
+  padding: 0 20px 30px;
+}
+
+.brand-card {
+  background: linear-gradient(120deg, #201a12, #3a2f1f);
+  color: #f8e7c8;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.24);
+}
+
+.brand-label {
+  color: #f0bc61;
+  letter-spacing: 2px;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+
+.brand-card h2 {
+  margin-bottom: 10px;
+}
+
+.highlights h2 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.footer {
+  background: var(--bg);
+  color: var(--muted);
+  text-align: center;
+  padding: 18px;
+}
+
+@media (max-width: 820px) {
+  .burger {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 62px;
+    right: 14px;
+    background: #151722;
+    border-radius: 12px;
+    padding: 16px;
+    width: 210px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: 0.25s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introFadeOut {
+  0%,
+  70% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
