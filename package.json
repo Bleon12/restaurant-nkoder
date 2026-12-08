@@ -4,7 +4,8 @@
   "description": "Restorant website served with Node.js and Express.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node -e \"process.stdout.write('static site')\""
   },
   "dependencies": {
     "express": "^4.21.2"
