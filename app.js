@@ -240,7 +240,46 @@ if (menuRoot && categoryTabs) {
     },
   ];
 
-  let activeCategory = menuData[0].id;
+  const signatureNames = [
+    ["mishtrat", "Specialitet i shpis per dy persona"],
+    ["mishtrat", "Medaljon Viqi Natural"],
+    ["mishtrat", "Ramstek Natyral"],
+    ["peshqit", "Sallmon"],
+    ["tave-ne-furre", "Tav Prizreni"],
+    ["passta", "Linguini Fruta Deti"],
+    ["mishtrat", "File Pule e mbushur"],
+    ["pizat", "Pice Shpis"],
+  ];
+  const signatureItems = signatureNames
+    .map(([id, name]) => {
+      const category = menuData.find((entry) => entry.id === id);
+      const item = category && category.items.find((entry) => entry.name === name);
+      return item ? { ...item, from: category.label } : null;
+    })
+    .filter(Boolean);
+  menuData.unshift({ id: "shefi", label: "Shefi", items: signatureItems });
+
+  const chapterCopy = {
+    shefi: ["Zgjedhja e mbrëmjes", "Nënshkrimet e shtëpisë", "Pjatat që tavolina i pret së pari, kur Mitrovica ndizet poshtë kodrës."],
+    pije: ["Karta", "Pije", "Nga filxhani i mëngjesit te gota që rri gjatë me mishin."],
+    llokuma: ["Mëngjesi", "Llokuma", "Të ngrohta, të shërbyera si në shtëpi, para se dita të nisë."],
+    ekstra: ["Për të filluar", "Meze", "Speca, djath dhe pogaqe — tryeza mbushet ngadalë."],
+    mengjesi: ["Kusina e ditës", "Supat", "Të gatuara që në mëngjes, të lehta ose të thella."],
+    omlet: ["Vezë", "Omleta", "Të buta, të mbushura, gati për një mëngjes të gjatë."],
+    sallata: ["Të ftohta", "Sallata", "Të kripura dhe të freskëta, gati për një verë të bardhë."],
+    passta: ["Në porosi", "Pasta dhe rizoto", "Salca që përfundon në tavë, jo më parë."],
+    pizat: ["Furra", "Picat", "Brumë i pjekur, i shërbyer në oborrin e kodrës."],
+    femije: ["Tryeza e vogël", "Për fëmijë", "Pjata të thjeshta, që mbarohen pa u lutur."],
+    peshqit: ["Nga skara", "Peshqit", "Të pjekur me limon, patate dhe perime të ditës."],
+    "tave-ne-furre": ["Ngadalë", "Tava në furrë", "Qëndrojnë në furrë derisa mishi të bëhet i butë."],
+    mishtrat: ["Darka", "Mishtrat", "Fileto, ramstek dhe kombinime për dy persona."],
+  };
+
+  let activeCategory = "shefi";
+  const hash = window.location.hash.replace("#", "");
+  if (menuData.some((category) => category.id === hash)) {
+    activeCategory = hash;
+  }
 
   const buildTabs = () => {
     categoryTabs.innerHTML = "";
@@ -248,11 +287,17 @@ if (menuRoot && categoryTabs) {
       const tabButton = document.createElement("button");
       tabButton.type = "button";
       tabButton.className = `tab${category.id === activeCategory ? " active" : ""}`;
-      tabButton.textContent = category.label;
+      tabButton.innerHTML = `<span>${category.label}</span><small>${category.items.length}</small>`;
       tabButton.addEventListener("click", () => {
         activeCategory = category.id;
+        if (menuSearchInput) {
+          menuSearchInput.value = "";
+        }
+        history.replaceState(null, "", `#${category.id}`);
         buildTabs();
         renderMenu();
+        const head = document.getElementById("chapterHead");
+        if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
       });
       categoryTabs.appendChild(tabButton);
     });
@@ -385,45 +430,176 @@ if (menuRoot && categoryTabs) {
     return "E gatuar në kuzhinën tonë, me përbërës të freskët.";
   };
 
+  const euro = (price) => price.replace(" EUR", " €");
+
+  const drinkGroup = (name) => {
+    const n = name.toLowerCase();
+    if (/espresso|kafe|machiato|cappu|nes |late|bambi|caj/.test(n) && !/ice/.test(n)) return "Kafe dhe çaj";
+    if (/coca|fanta|schweppes|sprite|tonic|ice tea|uje|leng|red bull/.test(n)) return "Të ftohta";
+    if (/peja|llashko|skopska|tuborg|crudo|heiniken|bavaria|smirnof ice/.test(n)) return "Birra";
+    if (/raki/.test(n)) return "Raki e shtëpisë";
+    if (/vodka|jack|jeger|jegameister|skenderbeu|vilamof/.test(n)) return "Pije të forta";
+    return "Vera";
+  };
+
+  const drinkStill = {
+    "Kafe dhe çaj": "../assets/menu/cappuccino.jpg",
+    "Të ftohta": "../assets/menu/juice.jpg",
+    Birra: "../assets/menu/beer.jpg",
+    Vera: "../assets/menu/wine-red.jpg",
+    "Raki e shtëpisë": "../assets/menu/raki.jpg",
+    "Pije të forta": "../assets/menu/spirits.jpg",
+  };
+
+  const dishModal = document.getElementById("dishModal");
+  const closeDish = () => {
+    if (!dishModal) return;
+    dishModal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  const openDish = (item, chapter) => {
+    if (!dishModal) return;
+    document.getElementById("dishPhoto").src = photoOf(item.name);
+    document.getElementById("dishPhoto").alt = item.name;
+    document.getElementById("dishChapter").textContent = chapter;
+    document.getElementById("dishName").textContent = item.name;
+    document.getElementById("dishText").textContent = lineOf(item);
+    document.getElementById("dishPrice").textContent = euro(item.price);
+    dishModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  if (dishModal) {
+    dishModal.addEventListener("click", (event) => {
+      if (event.target === dishModal || event.target.id === "dishClose") closeDish();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDish();
+    });
+  }
+
+  const paintChapter = (category, count) => {
+    const head = document.getElementById("chapterHead");
+    const copy = chapterCopy[category.id] || ["Carta", category.label, ""];
+    if (!head) return;
+    head.innerHTML = `
+      <p class="eyebrow">${copy[0]}</p>
+      <h2>${copy[1]}</h2>
+      <p>${copy[2]}</p>
+      <span class="chapter-count">${count} në këtë kartë</span>
+    `;
+  };
+
+  const plateButton = (item, chapter, featured) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = featured ? "plate plate-feature" : "plate";
+    button.innerHTML = `
+      <img src="${photoOf(item.name)}" alt="${item.name}">
+      <span class="plate-copy">
+        <span class="plate-kicker">${featured ? "Nënshkrimi" : chapter}</span>
+        <span class="plate-name">${item.name}</span>
+        <span class="plate-note">${lineOf(item)}</span>
+        <span class="plate-price">${euro(item.price)}</span>
+      </span>
+    `;
+    button.addEventListener("click", () => openDish(item, chapter));
+    return button;
+  };
+
+  const renderDrinks = (items) => {
+    const order = ["Kafe dhe çaj", "Të ftohta", "Birra", "Vera", "Raki e shtëpisë", "Pije të forta"];
+    order.forEach((title) => {
+      const group = items.filter((item) => drinkGroup(item.name) === title);
+      if (!group.length) return;
+      const section = document.createElement("section");
+      section.className = "carte";
+      const list = group
+        .map(
+          (item) => `
+          <li>
+            <button type="button" class="carte-row" data-name="${item.name}">
+              <img src="${photoOf(item.name)}" alt="">
+              <span>
+                <span class="carte-name">${item.name}</span>
+                <span class="carte-note">${lineOf(item)}</span>
+              </span>
+              <span class="carte-price">${euro(item.price)}</span>
+            </button>
+          </li>`
+        )
+        .join("");
+      section.innerHTML = `
+        <header class="carte-head">
+          <img src="${drinkStill[title]}" alt="">
+          <div>
+            <p class="eyebrow">Karta e pijeve</p>
+            <h3>${title}</h3>
+          </div>
+        </header>
+        <ul class="carte-list">${list}</ul>
+      `;
+      section.querySelectorAll(".carte-row").forEach((row) => {
+        const item = group.find((entry) => entry.name === row.dataset.name);
+        row.addEventListener("click", () => openDish(item, title));
+      });
+      menuRoot.appendChild(section);
+    });
+  };
+
+  const renderPlates = (items, chapter) => {
+    const grid = document.createElement("div");
+    grid.className = "plate-grid";
+    items.forEach((item, index) => {
+      grid.appendChild(plateButton(item, item.from || chapter, index < 2));
+    });
+    menuRoot.appendChild(grid);
+  };
+
   const renderMenu = () => {
-    const currentCategory = menuData.find((category) => category.id === activeCategory);
     const term = menuSearchInput ? menuSearchInput.value.trim().toLowerCase() : "";
-    if (!currentCategory) {
+    menuRoot.innerHTML = "";
+
+    if (term) {
+      const hits = [];
+      menuData.forEach((category) => {
+        if (category.id === "shefi") return;
+        category.items.forEach((item) => {
+          if (`${item.name} ${item.desc} ${lineOf(item)}`.toLowerCase().includes(term)) {
+            hits.push({ ...item, from: category.label });
+          }
+        });
+      });
+      paintChapter({ id: "shefi", label: "Kërkimi" }, hits.length);
+      const head = document.getElementById("chapterHead");
+      if (head) {
+        head.innerHTML = `
+          <p class="eyebrow">Kërkimi</p>
+          <h2>Çfarë kërkuat</h2>
+          <p>Rezultatet në të gjithë kartën, jo vetëm në një kategori.</p>
+          <span class="chapter-count">${hits.length} gjenden</span>
+        `;
+      }
+      if (!hits.length) {
+        if (emptyResults) emptyResults.hidden = false;
+        return;
+      }
+      if (emptyResults) emptyResults.hidden = true;
+      renderPlates(hits, "Kërkimi");
       return;
     }
 
-    const filteredItems = currentCategory.items.filter((item) => {
-      if (!term) {
-        return true;
-      }
-      return `${item.name} ${item.desc}`.toLowerCase().includes(term);
-    });
+    const currentCategory = menuData.find((category) => category.id === activeCategory);
+    if (!currentCategory) return;
+    paintChapter(currentCategory, currentCategory.items.length);
+    if (emptyResults) emptyResults.hidden = true;
 
-    menuRoot.innerHTML = "";
-    filteredItems.forEach((item, index) => {
-      const card = document.createElement("article");
-      card.className = "menu-item";
-      card.style.animationDelay = `${Math.min(index, 8) * 50}ms`;
-      const photo = document.createElement("img");
-      photo.className = "item-photo";
-      photo.src = photoOf(item.name);
-      photo.alt = item.name;
-      const body = document.createElement("div");
-      body.className = "item-body";
-      body.innerHTML = `
-        <div class="item-header">
-          <h3>${item.name}</h3>
-          <span class="item-price">${item.price}</span>
-        </div>
-        <p class="item-ingredients">${lineOf(item)}</p>
-      `;
-      card.append(photo, body);
-      menuRoot.appendChild(card);
-    });
-
-    if (emptyResults) {
-      emptyResults.hidden = filteredItems.length > 0;
+    if (currentCategory.id === "pije") {
+      renderDrinks(currentCategory.items);
+      return;
     }
+    renderPlates(currentCategory.items, currentCategory.label);
   };
 
   if (menuSearchInput) {
@@ -468,6 +644,7 @@ if (reservationForm) {
       `Email: ${email}`,
       `Data: ${data || "-"}`,
       `Persona: ${persona || "-"}`,
+      `Rasti: ${formData.get("rasti") || "-"}`,
       `Mesazhi: ${mesazhi || "-"}`,
     ].join("\n");
 
