@@ -515,6 +515,7 @@ if (menuRoot && categoryTabs) {
       if (!group.length) return;
       const section = document.createElement("section");
       section.className = "carte";
+      section.style.animationDelay = `${order.indexOf(title) * 60}ms`;
       const list = group
         .map(
           (item) => `
@@ -552,7 +553,9 @@ if (menuRoot && categoryTabs) {
     const grid = document.createElement("div");
     grid.className = "plate-grid";
     items.forEach((item, index) => {
-      grid.appendChild(plateButton(item, item.from || chapter, index < 2));
+      const plate = plateButton(item, item.from || chapter, index < 2);
+      plate.style.animationDelay = `${Math.min(index, 14) * 40}ms`;
+      grid.appendChild(plate);
     });
     menuRoot.appendChild(grid);
   };
