@@ -1,28 +1,20 @@
-# Restorant N'Koder
+# Restorant N'Kodër
 
-Website for Restaurant N'Koder — home, menu, gallery, and contact pages served with Node.js and Express.
+Faqe statike për Restorant N'Kodër në Zasellë, Mitrovicë. Netlify e publikon rrënjën e repos siç është.
 
-## Run locally
+## Faqet
 
-```bash
-npm install
-npm start
-```
+- `/` — Ballina (`index.html`)
+- `/menu.html` — Carta
+- `/gallery.html` — Galeria
+- `/contact.html` — Rezervime në Viber
 
-Then open [http://localhost:3847](http://localhost:3847) (redirects to the home page).
+Adresat e vjetra (`/index.html/HOME.html` dhe të ngjashmet) ridrejtohen te faqet e reja.
 
-## Pages
+## Lokalisht
 
-- `/index.html/HOME.html` — Ballina
-- `/index.html/MENU.html` — Menu
-- `/index.html/GALERY.HTML` — Galeria
-- `/index.html/CONTACT.html` — Kontakti
+Hap `index.html` në shfletues, ose nise një server statik në këtë dosje. `npm start` kërkon Express dhe është opsional; Netlify nuk e përdor.
 
-## Instagram feed (optional)
+## Instagram (opsional)
 
-Copy `.env.example` to `.env` and set:
-
-- `INSTAGRAM_USER_ID`
-- `INSTAGRAM_ACCESS_TOKEN`
-
-Without these, the gallery still works with sample content; `/api/instagram-feed` returns an empty feed with `configured: false`.
+Kopjo `.env.example` në `.env` dhe vendos `INSTAGRAM_USER_ID` dhe `INSTAGRAM_ACCESS_TOKEN`. Pa to, galeria mbetet me fotot lokale.

@@ -3,31 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kontaktoni N'Koder per rezervime, evente dhe pyetje te klienteve.">
+  <meta name="description" content="Rezervo tavolinë te Restorant N'Kodër në Zasellë, Mitrovicë — telefon, Viber dhe email.">
+  <meta name="theme-color" content="#16120e">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="/contact.html">
+  <meta property="og:title" content="Rezervo | Restorant N'Kodër">
+  <meta property="og:description" content="Drekë dhe darkë, çdo ditë. Rezervimet hapen në Viber.">
+  <meta property="og:image" content="assets/gallery/ig-02.jpg">
   <title>Rezervo | Restorant N'Kodër</title>
-  <link rel="icon" href="../image.png">
+  <link rel="icon" href="image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css/CONTACT.css">
-  <script src="../app.js" defer></script>
+  <link rel="stylesheet" href="style.css/CONTACT.css">
+  <link rel="stylesheet" href="style.css/site.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="HOME.html" class="logo-text" aria-label="N'Koder Ballina">
+      <a href="index.html" class="logo-text" aria-label="N'Kodër Ballina">
         <span class="logo-top">RESTORANT</span>
-        <span class="logo-main">N'KODER</span>
+        <span class="logo-main">N'KODËR</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigimi kryesor">
-        <a href="HOME.html">Ballina</a>
-        <a href="MENU.html">Menu</a>
-        <a href="GALERY.HTML">Galeria</a>
-        <a class="active" href="CONTACT.html">Kontakti</a>
+        <a href="index.html">Ballina</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Galeria</a>
+        <a class="active" href="contact.html">Kontakti</a>
       </nav>
+      <a class="nav-reserve" href="tel:+38349866888">Telefono</a>
 
-      <button class="burger" id="burger" type="button" aria-label="Hap menune" aria-expanded="false">
+      <button class="burger" id="burger" type="button" aria-label="Hap menunë" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -44,8 +52,8 @@
         <form
           class="contact-form"
           id="reservationForm"
-          action="https://formspree.io/f/your-form-id"
-          method="POST">
+          action="#"
+          method="post">
           <h2>Rezervo tavolinën</h2>
           <p class="mini-sub">Për darkë, drekë, ose një tryezë të gjatë me pamje.</p>
 
@@ -76,11 +84,15 @@
           <div class="info-cards">
             <div class="info-card">
               <h3>Adresa</h3>
-              <p>Zaselle, Mitrovica</p>
+              <p>Zasellë, Mitrovicë</p>
+            </div>
+            <div class="info-card">
+              <h3>Orari</h3>
+              <p>Drekë dhe darkë, çdo ditë</p>
             </div>
             <div class="info-card">
               <h3>Telefoni</h3>
-              <p>+383 49 866 888</p>
+              <p><a href="tel:+38349866888">+383 49 866 888</a></p>
             </div>
             <div class="info-card">
               <h3>Viber (Rezervime)</h3>
@@ -88,7 +100,7 @@
             </div>
             <div class="info-card">
               <h3>Email</h3>
-              <p>restaurantnkoder@gmail.com</p>
+              <p><a href="mailto:restaurantnkoder@gmail.com">restaurantnkoder@gmail.com</a></p>
             </div>
             <div class="info-card">
               <h3>Instagram</h3>
@@ -98,15 +110,31 @@
           <iframe
             src="https://www.google.com/maps?q=Zaselle,+Mitrovica&output=embed"
             loading="lazy"
-            title="Harta e lokacionit N'Koder">
+            title="Harta e lokacionit N'Kodër">
           </iframe>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Restorant N'Koder. Te gjitha te drejtat e rezervuara.</p>
+  <footer class="site-footer">
+    <div>
+      <strong>N'Kodër</strong>
+      <p>Zasellë, Mitrovicë</p>
+    </div>
+    <nav aria-label="Faqet">
+      <a href="index.html">Ballina</a>
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Galeria</a>
+      <a href="contact.html">Rezervo</a>
+    </nav>
+    <div class="foot-contact">
+      <a href="tel:+38349866888">+383 49 866 888</a>
+      <a href="viber://chat?number=%2B38349892402">Viber 049 892 402</a>
+      <a href="mailto:restaurantnkoder@gmail.com">restaurantnkoder@gmail.com</a>
+      <a href="https://www.instagram.com/restaurantnekoder/" target="_blank" rel="noopener noreferrer">@restaurantnekoder</a>
+    </div>
+    <p class="legal">© 2026 Restorant N'Kodër · Drekë dhe darkë, çdo ditë</p>
   </footer>
 </body>
 </html>

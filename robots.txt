@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Allow: /menu.html
+Allow: /gallery.html
+Allow: /contact.html

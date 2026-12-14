@@ -3,11 +3,41 @@
   publish = "."
 
 [[redirects]]
-  from = "/"
-  to = "/index.html/HOME.html"
-  status = 302
+  from = "/index.html/HOME.html"
+  to = "/"
+  status = 301
 
 [[redirects]]
-  from = "/index.html"
-  to = "/index.html/HOME.html"
-  status = 302
+  from = "/index.html/MENU.html"
+  to = "/menu.html"
+  status = 301
+
+[[redirects]]
+  from = "/index.html/GALERY.HTML"
+  to = "/gallery.html"
+  status = 301
+
+[[redirects]]
+  from = "/index.html/CONTACT.html"
+  to = "/contact.html"
+  status = 301
+
+[[redirects]]
+  from = "/HOME.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/MENU.html"
+  to = "/menu.html"
+  status = 301
+
+[[redirects]]
+  from = "/GALERY.HTML"
+  to = "/gallery.html"
+  status = 301
+
+[[redirects]]
+  from = "/CONTACT.html"
+  to = "/contact.html"
+  status = 301

@@ -305,7 +305,7 @@ if (menuRoot && categoryTabs) {
 
   const photoOf = (name) => {
     const n = name.toLowerCase();
-    const pick = (file) => `../assets/menu/${file}`;
+    const pick = (file) => `assets/menu/${file}`;
     if (/espresso|kafe amerikane|nes classic/.test(n)) return pick("coffee.jpg");
     if (/cappu|machiato/.test(n)) return pick("cappuccino.jpg");
     if (/late|vanille|bambi/.test(n)) return pick("latte.jpg");
@@ -335,22 +335,22 @@ if (menuRoot && categoryTabs) {
     if (/rizoto/.test(n)) return pick("risotto.jpg");
     if (/pene|linguini|tagliatel/.test(n)) return pick("pasta.jpg");
     if (/margarita|fungi|vegjetariane/.test(n)) return pick("pizza.jpg");
-    if (/pice/.test(n)) return "../assets/gallery/ig-07.jpg";
+    if (/pice/.test(n)) return "assets/gallery/ig-07.jpg";
     if (/pomfrit/.test(n)) return pick("fries.jpg");
     if (/nuget/.test(n)) return pick("nuggets.jpg");
     if (/hamburger/.test(n)) return pick("burger.jpg");
-    if (/sallmon|salmon/.test(n)) return "../assets/gallery/ig-05.jpg";
+    if (/sallmon|salmon/.test(n)) return "assets/gallery/ig-05.jpg";
     if (/skampi/.test(n)) return pick("shrimp.jpg");
-    if (/levrek|troft/.test(n)) return "../assets/gallery/ig-06.jpg";
+    if (/levrek|troft/.test(n)) return "assets/gallery/ig-06.jpg";
     if (/perime mix/.test(n)) return pick("vegetables.jpg");
     if (/qebapa/.test(n)) return pick("kebab.jpg");
     if (/tav |bri viqi|tave/.test(n)) return pick("casserole.jpg");
-    if (/pleskavic/.test(n)) return "../assets/gallery/ig-11.jpg";
-    if (/mbushur/.test(n)) return "../assets/gallery/ig-03.jpg";
+    if (/pleskavic/.test(n)) return "assets/gallery/ig-11.jpg";
+    if (/mbushur/.test(n)) return "assets/gallery/ig-03.jpg";
     if (/skenderbeg|golden/.test(n)) return pick("grill.jpg");
     if (/file pule|sos kepurdh/.test(n)) return pick("chicken.jpg");
-    if (/byf|medaljon|ramstek|fileto|kotlet/.test(n)) return "../assets/gallery/ig-01.jpg";
-    if (/kombinim|specialitet/.test(n)) return "../assets/gallery/ig-12.jpg";
+    if (/byf|medaljon|ramstek|fileto|kotlet/.test(n)) return "assets/gallery/ig-01.jpg";
+    if (/kombinim|specialitet/.test(n)) return "assets/gallery/ig-12.jpg";
     return pick("grill.jpg");
   };
 
@@ -443,12 +443,12 @@ if (menuRoot && categoryTabs) {
   };
 
   const drinkStill = {
-    "Kafe dhe çaj": "../assets/menu/cappuccino.jpg",
-    "Të ftohta": "../assets/menu/juice.jpg",
-    Birra: "../assets/menu/beer.jpg",
-    Vera: "../assets/menu/wine-red.jpg",
-    "Raki e shtëpisë": "../assets/menu/raki.jpg",
-    "Pije të forta": "../assets/menu/spirits.jpg",
+    "Kafe dhe çaj": "assets/menu/cappuccino.jpg",
+    "Të ftohta": "assets/menu/juice.jpg",
+    Birra: "assets/menu/beer.jpg",
+    Vera: "assets/menu/wine-red.jpg",
+    "Raki e shtëpisë": "assets/menu/raki.jpg",
+    "Pije të forta": "assets/menu/spirits.jpg",
   };
 
   const dishModal = document.getElementById("dishModal");

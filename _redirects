@@ -1,2 +1,8 @@
-/              /index.html/HOME.html    302
-/index.html    /index.html/HOME.html    302
+/index.html/HOME.html    /                301
+/index.html/MENU.html    /menu.html       301
+/index.html/GALERY.HTML  /gallery.html    301
+/index.html/CONTACT.html /contact.html    301
+/HOME.html               /                301
+/MENU.html               /menu.html       301
+/GALERY.HTML             /gallery.html    301
+/CONTACT.html            /contact.html    301

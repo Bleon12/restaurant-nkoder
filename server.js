@@ -67,7 +67,7 @@ app.get("/api/instagram-feed", async (_req, res) => {
 });
 
 app.get("/", (_req, res) => {
-  res.redirect("/index.html/HOME.html");
+  res.redirect("/");
 });
 
 app.listen(PORT, HOST, () => {
